@@ -48,25 +48,25 @@ export default async function PostContentPage({
     return (<>
         <BreadcrumbGenerator currentPage={data.title} links={breadcrumbLinks} />
 
-        <div className="grid grid-cols-12 gap-8  " >
+        <div className="grid grid-cols-12 gap-0 sm:gap-8" >
 
-            <div className="col-span-4 bg-background rounded-lg px-8 py-8 hidden md:block sticky top-38 h-fit">
+            <div className="col-span-full sm:col-span-4 bg-background rounded-lg px-8 py-8 sm:sticky top-38 h-fit">
                 <div className="">
                     {/* <Heading4>{data.with.name_ar}</Heading4> */}
                 </div>
-                <Image src={data?.image} width={100} height={100} alt="" className="w-full rounded-lg aspect-square object-cover object-top">
-                </Image>
+                <img src={data?.image} alt="" className="w-full rounded-lg aspect-square object-cover object-top">
+                </img>
                 <div className="flex">
                     {/* <Heading3 className="mt-3">{data.title}</Heading3> */}
                     {/* <span>{data.title}</span> */}
                 </div>
-                <Description  className="text-justify mt-3">
+                <Description  className="text-justify mt-3 hidden sm:block">
                     {data.description}
                 </Description>
                 {/* <AspectRatio ratio={16 / 9}>
                 </AspectRatio> */}
             </div>
-            <div className="col-span-8 bg-background rounded-lg px-8 py-8">
+            <div className="col-span-full sm:col-span-8 bg-background rounded-lg px-8 py-0 sm:py-8">
                     <Heading2 className="mt-3">{data.title}</Heading2>
                     <Separator className="my-4" />
 

@@ -41,7 +41,7 @@ export default async function HomeTopTrendingPosts() {
             <Link 
               // href={`/articles/${mainArticle.id}/content`}
               // href={{ pathname: "/articles/[id]/content", query: { id: mainArticle.id } }}
-              href="#"
+              href={{ pathname: `/articles/${mainArticle.id}/content` }}
               key={mainArticle.id} className="group block">
               {/* Blog Card */}
               <div className="flex flex-col gap-4 rounded-xl- transition-all duration-200">
@@ -86,7 +86,7 @@ export default async function HomeTopTrendingPosts() {
                 <div key={index} className="h-fit">
                   <Link 
                   // href={{ pathname: "/articles/[id]/content", query: { id: post.id } }}
-                  href="#"
+                   href={{ pathname: `/articles/${post.id}/content` }}
                   // href={{ pathname: "/articles/[id]/content", query: { id: post.id } }}
                   className="group block">
                     <div className="flex flex-col gap-4 rounded-xl transition-all duration-200">
@@ -128,7 +128,7 @@ export const BlogPostContainer = ({ post }: {
   return (
     <Link 
     // href={{ pathname: "/articles/[id]/content", query: { id: post.id } }} 
-    href={{ pathname: "/articles/[id]/content", query: { id: post.id } }}
+    href={{ pathname: `/articles/${post.id}/content` }}
 
     key={post.id} className="group block">
       {/* Blog Card */}

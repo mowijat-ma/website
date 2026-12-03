@@ -7,6 +7,7 @@ import SectionTitle from "../font/section-title";
 import { getCinemaMorrocanWpPosts } from "@/api-services/posts";
 import PostTitle from "../font/title";
 import PostDescription from "../font/description";
+import { Route } from "next";
 
 
 
@@ -14,7 +15,7 @@ export default async function ArticlesCritic() {
 
 
   const [t, data] = await Promise.all([
-    getTranslations("sections.cinemamorrocan"),
+    getTranslations("sections.critic"),
     getCinemaMorrocanWpPosts()
   ])
   return (
@@ -31,7 +32,7 @@ export default async function ArticlesCritic() {
           role="list"
         >
           {data.map((post: Post, i: number) => (
-            <Link href={{ pathname: "/articles/[id]/content", query: { id: post.id } }}  key={i} className="group block">
+            <Link href={{ pathname: `/articles/${post.id}/content`}}  key={i} className="group block">
               {/* Blog Card */}
               <div className="flex flex-col gap-4 rounded-xl transition-all duration-200">
                 {/* Image Wrapper */}

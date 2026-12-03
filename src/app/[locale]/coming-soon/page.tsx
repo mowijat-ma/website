@@ -80,7 +80,7 @@ export default async function Page() {
         <div className="w-full mx-auto flex items-center justify-between px-4 pt-4 ">
                         <Link href={"/" as Route} className="flex items-center gap-2">
                             <img
-                                src="/logos/logo_light_1.png"
+                                src="/logos/logo_dark_1.png"
                                 className="h-8 sm:h-12 dark:invert - "
                                 alt="Mowijat Logo"
                             />
@@ -128,10 +128,10 @@ export default async function Page() {
 
         <div className="mt-9 flex flex-col items-start gap-4 sm:mt-11">
           <p className="text-sm text-white/65">{t("follow")}</p>
-          <nav aria-label={t("follow")} className="flex flex-wrap justify-center gap-2.5">
+          <nav aria-label={t("follow")} className="flex flex-wrap gap-2.5">
             {socialLinks.map(({ label,href, icon: Icon }) => (
               <a
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-sm text-white/90 backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="inline-flex grow min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-sm text-white/90 backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                 href={href}
                 key={href}
                 rel="noopener noreferrer"

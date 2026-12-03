@@ -116,7 +116,9 @@ export default function ArticleContentCtrl({ article }: { article: SavedArticle 
                     onClick={OnSaveClick}
                     className="grow text-center flex flex-col justify-center items-center gap-2 font-semibold py-4"
                 >
-                    <FiHeart size={22} fill={isSaved ? "currentColor" : "none"} />
+                    
+                    {!isSaved && <FiHeart size={22} className="text-primary- " />}
+                    {isSaved && <FiHeart size={22} fill="currentColor" className="text-primary" />}
                     <span className="hidden sm:block">حفظ</span>
                 </button>
                 <button

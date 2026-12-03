@@ -115,18 +115,25 @@ export default function AdminLoginForm() {
       />
 
       <section className="relative grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_28px_90px_-38px_rgba(15,23,42,0.28)] md:min-h-[590px] md:grid-cols-[1fr_0.9fr]">
-        <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
-          <Link
+        <div className="flex flex-col justify-between p-7 sm:px-10 lg:px-14 pt-14 border">
+          {/* <Link
             href="/"
             className="inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
           >
             <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
             {text.back}
-          </Link>
+          </Link> */}
 
           <div className="mx-auto w-full max-w-sm py-12 md:py-0">
-            <div className="mb-8 inline-flex size-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-100">
-              <LockKeyhole aria-hidden="true" className="size-5" />
+            <div className="flex justify-between">
+              <Link href="/" className=" mb-8 inline-flex size-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-100">
+              {/* <LockKeyhole aria-hidden="true" className="size-5" /> */}
+
+
+              <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
+
+            </Link>
+          
             </div>
             <p className="mb-3 text-sm font-semibold tracking-wide text-sky-700">
               {text.eyebrow}
@@ -146,7 +153,7 @@ export default function AdminLoginForm() {
                 >
                   {text.email}
                 </label>
-                <div className="relative">
+                <div className="relative" dir={"ltr"}>
                   <Mail
                     aria-hidden="true"
                     className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
@@ -173,7 +180,7 @@ export default function AdminLoginForm() {
                 >
                   {text.password}
                 </label>
-                <div className="relative">
+                <div className="relative" dir={"ltr"}>
                   <LockKeyhole
                     aria-hidden="true"
                     className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
@@ -215,9 +222,10 @@ export default function AdminLoginForm() {
               )}
 
               <Button
-                className="h-12 w-full rounded-xl bg-sky-700 text-sm font-semibold text-white shadow-sm hover:bg-sky-800"
+                className="h-12 w-full rounded-xl text-sm font-semibold text-white shadow-sm "
                 disabled={isSubmitting}
                 type="submit"
+                variant="default"
               >
                 {isSubmitting ? text.submitting : text.submit}
               </Button>
@@ -242,9 +250,9 @@ export default function AdminLoginForm() {
           />
 
           <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-300">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-300">
               MOWIJAT
-            </p>
+            </p> */}
             <div className="mt-16 h-px w-12 bg-sky-400" />
             <p className="mt-6 text-3xl font-semibold leading-snug tracking-tight">
               {isArabic
@@ -254,7 +262,7 @@ export default function AdminLoginForm() {
                   : "The pulse of cinema. The essence of culture."}
             </p>
           </div>
-          <p className="relative text-sm text-slate-400">Mowijat.ma</p>
+          {/* <p className="relative text-sm text-slate-400">Mowijat.ma</p> */}
         </aside>
       </section>
     </main>

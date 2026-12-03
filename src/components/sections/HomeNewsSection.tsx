@@ -23,7 +23,8 @@ export default async function NewsSection() {
             <div className="flex flex-col gap-8">
                 {news && news.map((post: Post) => (
                     <Link key={post.id} 
-                    href="#"
+                    // href="#"
+                     href={{ pathname: `/articles/${post.id}/content` }}
                     // href={{ pathname: "/articles/[id]/content", query: { id: post.id } }}
                     >
                         <article className="group relative grid grid-cols-3 gap-8 items-start border-mesure">

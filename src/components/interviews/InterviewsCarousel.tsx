@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl"
 // import SectionTitle from "../typoghraphy/title-with-bar"
 import SectionTitle from "../font/section-title"
 import { InterviewPost, Post, WpPost } from "@/types"
-import { Link } from "@/i18n/routing"
+import  Link  from "next/link"
 import { AspectRatio } from "../ui/aspect-ratio"
 import { cn } from "@/lib/utils"
 import { Route } from "next"
@@ -67,7 +67,7 @@ const InterviewsHomeCarousel = ({ interviews }: { interviews: Post[] }) => {
                         <CarouselItem key={interview.id} className="pl-8 md:basis-1/2 lg:basis-1/3">
                             <div className="h-full">
                                 <Link 
-                                href= "/"
+                                href={{ pathname: `/interviews/${interview.id}/content` }}
                                 // href={`/interviews/${String(interview.id)}/content` as Route}
                                 className="group block h-full relative">
                                     <div className="flex flex-col gap-4 rounded-xl transition-all duration-200 overflow-hidden">
