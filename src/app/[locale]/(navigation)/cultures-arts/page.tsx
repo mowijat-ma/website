@@ -1,15 +1,5 @@
-import { getNewsPagePosts } from "@/api-services/news"
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { getTranslations } from "next-intl/server"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { BreadCrumbLinksType, Post, WpPost } from "@/types"
+import { BreadCrumbLinksType, Post } from "@/types"
 import Link from "next/link"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import Heading4 from "@/components/font/h4"
@@ -19,15 +9,11 @@ import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator"
 import { getCulturesArtsArticles } from "@/api-services/posts"
 import { Route } from "next"
 export default async function CulturesArtsPage() {
-    const [t, ui, tNavigation, data] = await Promise.all([
+    const [t, tNavigation, data] = await Promise.all([
         getTranslations("pages.arts_cultures"),
-        getTranslations("ui"),
         getTranslations("navigation.links"),
         getCulturesArtsArticles()
     ])
-    const mainArticle = data[0]
-    const sideArticle = data[1]
-    const wideAricles = data.slice(0, data.length)
     const breadcrumbLinks: BreadCrumbLinksType[] = [
         {
             title: tNavigation("home"),

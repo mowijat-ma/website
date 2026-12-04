@@ -5,11 +5,8 @@ import { cn } from "@/lib/utils";
 import Article from "@/components/font/body";
 import SameAuthorSection from "@/components/sections/SameAuthorSection";
 import Heading2 from "@/components/font/h2";
-import Heading4 from "@/components/font/h4";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import ArticleContentCtrl from '@/components/asides/ArticleContentCtrl';
 import BreadcrumbGenerator from '@/components/ux/breadcrumb-generator';
-import { title } from 'process';
 import { BreadCrumbLinksType } from '@/types';
 
 // Ensure you are destructuring params from the component props
@@ -21,8 +18,7 @@ export default async function PostContentPage({
     // 1. Await params in Next.js 15+ 
     const { slug } = await params;
 
-    const [t, tNavigation, data] = await Promise.all([
-        getTranslations("pages.articles"),
+    const [tNavigation, data] = await Promise.all([
         getTranslations("navigation.links"),
         getWpPostById(slug)
     ]);

@@ -2,11 +2,6 @@ import { cn } from '@/lib/utils';
 import { FontComponentProps } from '@/types';
 import React from 'react';
 
-interface Font extends React.HTMLAttributes<HTMLParagraphElement> {
-  value?: string;
-  className?: string;
-}
-
 export default function SectionTitle({value, className, ...props }: FontComponentProps) {
   return (
     <h2

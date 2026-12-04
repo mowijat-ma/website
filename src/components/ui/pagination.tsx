@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { is } from "date-fns/locale"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (

@@ -2,8 +2,6 @@ import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/Header";
 import LogoBar from "@/components/layout/Header/LogoBar";
 import ScrollToTop from "@/components/ux/scroll-to-top-button";
-import { SearchInput } from "@/components/ux/search-input";
-import { useLocale, useTranslations } from "next-intl";
 
 import { Metadata } from 'next';
 

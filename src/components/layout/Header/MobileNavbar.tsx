@@ -4,12 +4,8 @@ import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { IconContext } from "react-icons";
-import { BiHomeAlt, BiCalendar, BiMessageDetail } from "react-icons/bi";
-import { PiNewspaperBold } from "react-icons/pi";
-import { FaRegRectangleList } from "react-icons/fa6";
 import { cn } from "@/lib/utils"; // Standard shadcn utility
-import { HouseIcon , NewspaperIcon , ArticleIcon , CalendarDotsIcon, MagnifyingGlassIcon, LightningIcon } from "@phosphor-icons/react";
-import { TfiMicrophone } from "react-icons/tfi";
+import { HouseIcon, ArticleIcon, MagnifyingGlassIcon, LightningIcon } from "@phosphor-icons/react";
 import { Route } from "next";
 
 export default function MobileNavigation() {

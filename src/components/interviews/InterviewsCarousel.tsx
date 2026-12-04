@@ -2,41 +2,23 @@
 
 import * as React from "react"
 import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CustomCarouselNext,
-    CustomCarouselPrevious,
-    type CarouselApi,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CustomCarouselNext,
+  CustomCarouselPrevious,
 } from "@/components/ui/carousel"
 import { useTranslations } from "next-intl"
 // import SectionTitle from "../typoghraphy/title-with-bar"
 import SectionTitle from "../font/section-title"
-import { InterviewPost, Post, WpPost } from "@/types"
+import { Post } from "@/types"
 import  Link  from "next/link"
 import { AspectRatio } from "../ui/aspect-ratio"
 import { cn } from "@/lib/utils"
-import { Route } from "next"
 
 
 const InterviewsHomeCarousel = ({ interviews }: { interviews: Post[] }) => {
-    const [api, setApi] = React.useState<CarouselApi>()
-    const [current, setCurrent] = React.useState(0)
     const t = useTranslations('sections.interviews')
-    const count = interviews.length
-
-    React.useEffect(() => {
-        if (!api) return
-
-        const onSelect = () => {
-            setCurrent(api.selectedScrollSnap() + 1)
-        }
-
-        api.on("select", onSelect)
-        return () => {
-            api.off("select", onSelect)
-        }
-    }, [api])
 
     // RTL configuration
     const dir = 'rtl'
@@ -44,7 +26,6 @@ const InterviewsHomeCarousel = ({ interviews }: { interviews: Post[] }) => {
     return (
         <section className="mx-auto">
             <Carousel
-                setApi={setApi}
                 className="w-full"
                 dir={dir}
                 opts={{
@@ -63,7 +44,7 @@ const InterviewsHomeCarousel = ({ interviews }: { interviews: Post[] }) => {
 
                 {/* Fixed: Use CarouselContent and CarouselItem for logic to work */}
                 <CarouselContent className="-ml-4 mt-4">
-                    {interviews.map((interview, i) => (
+                    {interviews.map((interview) => (
                         <CarouselItem key={interview.id} className="pl-8 md:basis-1/2 lg:basis-1/3">
                             <div className="h-full">
                                 <Link 

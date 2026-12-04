@@ -6,19 +6,8 @@ import Link from "next/link"
 import { Logo, LogoImage } from "../Logo"
 import { Separator } from "@/components/ui/separator"
 // import { Fo } from "@/data/navigation"
-import { IconContext } from "react-icons"
 import { FOOTER_LINKS } from "@/data/navigation"
 import { Route } from "next"
-
-interface FooterLink {
-  id?: number
-  title: string
-  href: string
-}
-
-interface FooterProps {
-  links?: FooterLink[]
-}
 
 const Footer = () => {
   const t = useTranslations()

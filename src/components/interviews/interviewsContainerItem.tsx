@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { AspectRatio } from "../ui/aspect-ratio"
 import { cn } from "@/lib/utils"
-import { InterviewPost, Post, WpPost } from "@/types"
+import { Post } from "@/types"
 import { Route } from "next"
 
  const InterviewPostContainer = ({ post }: { post: Post }) => {

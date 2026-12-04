@@ -1,24 +1,17 @@
 import React from "react";
-import { useTranslations } from "next-intl";
 import { Calendar } from "../ui/calendar";
 import { Card } from "../ui/card";
 import { ar } from "date-fns/locale";
 import SectionTitle from "../font/section-title";
 import CarouselCalendar from "../calendar/carousel.calendar";
-import { getEvents, getHomeEvents } from "@/api-services/events";
+import { getHomeEvents } from "@/api-services/events";
 import { getTranslations } from "next-intl/server";
 // import TitleWithBar from "../typoghraphy/title-with-bar";
-interface HomeCalendarSectionProps {
-    title?: string;
-    img?: string;
-
-}
 export default async function HomeCalendarSection() {
 
     // const t = useTranslations('sections.calendar')
-    const [t, data, events] = await Promise.all([
-        getTranslations('sections.calendar'),
-        getEvents(),
+    const [t, events] = await Promise.all([
+        getTranslations("sections.calendar"),
         getHomeEvents()
 
     ])

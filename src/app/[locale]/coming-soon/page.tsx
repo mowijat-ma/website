@@ -1,6 +1,6 @@
 import type { Metadata, Route } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowUpRight, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { socialLinks } from "@/data/social";
 import { Label } from "@/components/ui/label";
@@ -31,23 +31,6 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const t = await getTranslations("pages.coming-soon");
-  const socialLinksa = [
-    {
-      label: t("social.instagram"),
-      href: "https://www.instagram.com/mowijat.ma",
-      icon: Instagram,
-    },
-    {
-      label: t("social.facebook"),
-      href: "https://facebook.com/profile.php?id=61587179966907",
-      icon: Facebook,
-    },
-    {
-      label: t("social.whatsapp"),
-      href: "https://wa.me/212635062998?text=Hi-Mowijat",
-      icon: MessageCircle,
-    },
-  ];
 
   return (
     <main

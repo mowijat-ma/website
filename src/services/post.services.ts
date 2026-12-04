@@ -63,7 +63,6 @@ const normalizeItem = (value: unknown): ExtractedWpPost => {
 };
 
 export const extractWpPosts = (res: unknown) => {
-  console.log("extractWpPosts res:", res);
   if (!Array.isArray(res)) {
     throw new TypeError("Expected a list of WordPress posts");
   }

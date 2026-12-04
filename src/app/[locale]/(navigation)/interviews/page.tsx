@@ -19,14 +19,11 @@ type InterviewCard = {
 };
 
 export default async function CinemaArabePage() {
-    const [t, ui, tNavigation, data] = await Promise.all([
+    const [t, tNavigation, data] = await Promise.all([
         getTranslations("pages.interviews"),
-        getTranslations("ui"),
         getTranslations("navigation.links"),
         getHomeInterviews()
     ])
-    const mainArticle = data[0]
-    const sideArticle = data[1]
     const wideAricles = data.slice(0, data.length)
 
     const breadcrumbLinks: BreadCrumbLinksType[] = [

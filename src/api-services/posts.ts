@@ -46,20 +46,6 @@ export const searchWpPosts = async (query: string, page = 1) => {
     )
   }
 }
-export const getWpPostsByCategory = async (category: string) => {
-  try {
-    const { res } = await apiClient<Post[]>('posts', {
-      method: 'GET',
-    })
-
-    // return extractWpPosts(res)
-    return res
-  } catch (error) {
-    throw new Error(
-      error instanceof Error ? error.message : "Failed to fetch posts"
-    )
-  }
-}
 export const getFirstWpPost = async () => {
   try {
     const { res } = await apiClient<Post[]>('posts', {
@@ -210,7 +196,6 @@ export const getHomeTopReadsPosts = async () => {
     const res = await fetch(`${process.env.BASE_URL}/posts?categories=${LAST_POSTS_CATEGORY.id}`)
     const data = extractWpPosts(await res.json())
     
-    console.log('HomeTopTrendingPosts data:', data)
     return data
   } catch (error) {
     console.error('Error fetching news page posts:', error)
@@ -286,7 +271,6 @@ export const getWpPostById = async (id: string) => {
   try {
     const res = await fetch(`${process.env.BASE_URL}/posts/${id}`)
     const data = extractWpPost(await res.json())
-    console.log(' data:', res.json())
     return data
   } catch (error) {
     console.error('Error fetching news page posts:', error)
@@ -305,7 +289,6 @@ export const getCulturesArtsArticles = async () => {
   try {
     const res = await fetch(`${process.env.BASE_URL}/posts?categories=${CULTURE_ARTS_CATEGORY.id}`)
     const data = extractWpPosts(await res.json())
-    console.log('HomeTopTrendingPosts data:', data)
     return data
   } catch (error) {
     console.error('Error fetching news page posts:', error)

@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { SearchInput } from "@/components/ux/search-input";
 import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator";
 import RelatedArticlesAside from "@/components/asides/RelatedArticlesAside";
 import FavoritePageComponent from "./component";
@@ -20,8 +19,7 @@ export default async function FavoritePage() {
     // const searchQuery = (resolvedParams.query as string) || '';
 
 
-    const [t, tNavigation] = await Promise.all([
-        getTranslations("pages.search"),
+    const [tNavigation] = await Promise.all([
         getTranslations("navigation.links"),
         // getWpPosts(),
     ])

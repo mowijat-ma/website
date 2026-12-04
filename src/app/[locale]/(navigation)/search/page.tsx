@@ -2,30 +2,15 @@ import { searchWpPosts } from "@/api-services/posts";
 import { Description } from "@/components/font/description";
 import Heading4 from "@/components/font/h4";
 import { getTranslations } from "next-intl/server";
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion";
 import { SearchInput } from "@/components/ux/search-input";
 import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator";
-import HomeTopReadsAside from "@/components/asides/HomeTopReadsAside";
-import RelatedArticlesAside, { RelatedArticlesAsideLoader } from "@/components/asides/RelatedArticlesAside";
-import { Suspense } from "react";
+import RelatedArticlesAside from "@/components/asides/RelatedArticlesAside";
 import Link from "next/link";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type SearchPageProps = {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 };
-
-interface SearchResult {
-    id: string;
-    title: string;
-    description?: string;
-}
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
 

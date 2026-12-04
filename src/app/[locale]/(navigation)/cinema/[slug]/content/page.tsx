@@ -1,22 +1,12 @@
 // import { getWpPosts } from "@/app/api/posts";
 // import BackButton from "@/components/BackButton";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { IoShareSocialOutline } from "react-icons/io5";
 import './style.css'
 // import RelatedArticlesAside from "@/components/sections/RelatedArticlesAside";
-import { GoArrowRight } from "react-icons/go";
-import { FiHeart } from "react-icons/fi";
-import { PiLinkSimpleHorizontal, PiPrinter } from "react-icons/pi";
-import { BiShare } from "react-icons/bi";
 import { getWpPostById } from "@/api-services/posts";
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import Article from "@/components/font/body";
-import HomeTopReadsAside from "@/components/asides/HomeTopReadsAside";
-import RelatedArticlesAside from "@/components/asides/RelatedArticlesAside";
 import SameAuthorSection from "@/components/sections/SameAuthorSection";
-import Heading3 from "@/components/font/h3";
 import Heading2 from "@/components/font/h2";
 import Heading4 from "@/components/font/h4";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";

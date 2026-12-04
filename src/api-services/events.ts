@@ -34,8 +34,6 @@ export const getHomeEvents = async () => {
     // return data
     const resdata= await res.json()
     const data = extractWpEvents(resdata.events)
-    console.log('events data:', resdata)
-    console.log('events data:', data)
     return data
   } catch (error) {
     console.error('Error fetching news page posts:', error)

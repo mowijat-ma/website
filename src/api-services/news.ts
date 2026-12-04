@@ -1,7 +1,5 @@
 import { NEWS_CATEGORY } from "@/data/constant"
-import { apiClient } from "@/lib/apiclient"
-import { LocalApiClient } from "@/lib/local_apiclient"
-import { extractWpPosts, getWpPostsService } from "@/services/post.services"
+import { extractWpPosts } from "@/services/post.services"
 import { WordPressPost } from "@/types/wp.types"
 
 // export const getNewsPagePosts = async () => {
@@ -37,7 +35,6 @@ export const getNewsPagePosts = async () => {
   try {
     const res = await fetch(`${process.env.BASE_URL}/posts?categories=${NEWS_CATEGORY.id}`)
     const data = extractWpPosts(await res.json())
-    console.log('NewsPagePosts data:', data)
     return data
   } catch (error) {
     console.error('Error fetching news page posts:', error)

@@ -3,8 +3,6 @@ import { socialLinks } from "@/data/social"
 import { Route } from "next"
 import Link from "next/link"
 import { IconContext } from "react-icons"
-import { FaFacebook } from "react-icons/fa"
-import { FaSquareInstagram, FaThreads } from "react-icons/fa6"
 
  const LogoBar = ()=>{
     const links = socialLinks

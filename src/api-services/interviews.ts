@@ -68,7 +68,6 @@ export const getInterviewBySlug = async (slug: string) => {
     const res = await fetch(`${process.env.BASE_URL}/posts/${slug}`)
     const interview = await res.json()
     const data = extractWpPost(interview)
-    console.log(' data:', data)
     return data
   } catch (error) {
 console.error('Error fetching interview post:', error)

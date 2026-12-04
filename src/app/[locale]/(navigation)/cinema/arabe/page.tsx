@@ -1,39 +1,25 @@
 
 
-import { BreadCrumbLinksType, WpPost } from "@/types";
+import { BreadCrumbLinksType } from "@/types";
 import Link from "next/link";
 // import { AspectRatio } from "../ui/aspect-ratio";
 import { getTranslations } from "next-intl/server";
 // import SectionTitle from "../font/section-title";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { getNewsPagePosts } from "@/api-services/news";
-import {
-    Pagination,
-    PaginationContent,
-    PaginationEllipsis,
-    PaginationItem,
-    PaginationLink,
-    PaginationNext,
-    PaginationPrevious,
-} from "@/components/ui/pagination"
-import Heading4 from "@/components/font/h4";
 import { Description } from "@/components/font/description";
 import Heading3 from "@/components/font/h3";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import Heading2 from "@/components/font/h2";
 import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator";
 
 
 export default async function CinemaArabePage() {
-    const [t, ui, tNavigation, data] = await Promise.all([
+    const [t, tNavigation, data] = await Promise.all([
         getTranslations("pages.cinema.arabe"),
-        getTranslations("ui"),
         getTranslations("navigation.links"),
         getNewsPagePosts()
     ])
     const mainArticle = data[0]
-    const sideArticle = data[1]
-    const wideAricles = data.slice(1, data.length)
     const breadcrumbLinks : BreadCrumbLinksType[] = [
                 {
                     title: tNavigation("home"),

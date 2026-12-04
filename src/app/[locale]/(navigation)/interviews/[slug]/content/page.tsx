@@ -8,7 +8,6 @@ import { getInterviewBySlug, getOtherInterviews } from "@/api-services/interview
 import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator";
 import { BreadCrumbLinksType } from "@/types";
 import './style.css'
-import Image from "next/image";
 import { Description } from "@/components/font/description";
 import OthersInterviewsCarousel from "@/components/interviews/OthersInterviewsCarousel";
 import Heading2 from "@/components/font/h2";
@@ -22,8 +21,7 @@ export default async function PostContentPage({
     // 1. Await params in Next.js 15+ 
     const { slug } = await params;
 
-    const [t, tNavigation, data, otherInterviews] = await Promise.all([
-        getTranslations("pages.interviews.pages.details"),
+    const [tNavigation, data, otherInterviews] = await Promise.all([
         getTranslations("navigation.links"),
         getInterviewBySlug(slug),
         getOtherInterviews()
@@ -40,8 +38,6 @@ export default async function PostContentPage({
         },
 
     ]
-    const date = new Date()
-    const isPair = date.getSeconds() % 2 === 0
 
 
     // return 

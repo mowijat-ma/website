@@ -89,7 +89,6 @@ export default function AdminLoginForm() {
         password,
       });
       if (signInError) {
-        console.log("signInError:", signInError);
         setError(text.invalid);
         return;
       }

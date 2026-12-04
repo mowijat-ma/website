@@ -3,4 +3,9 @@ node_modules
 out
 build
 .git
-.env.local
+.env
+.env.*
+npm-debug.log*
+*.tsbuildinfo
+Dockerfile
+.dockerignore

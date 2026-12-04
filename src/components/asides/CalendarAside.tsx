@@ -87,7 +87,6 @@ export default function CalendarAside() {
 
 function renderEventContent(eventInfo: EventInfo) {
   const { type, time } = eventInfo.event.extendedProps
-  console.log(eventInfo)
   return (
     <div className="flex flex-col p-1 overflow-hidden rounded border-r-4 border-primary bg-primary">
       <div className="flex items-center justify-between gap-1">

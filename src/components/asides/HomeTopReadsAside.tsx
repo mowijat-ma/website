@@ -1,12 +1,8 @@
 import Link from "next/link"
-import { AspectRatio } from "../ui/aspect-ratio";
-import { Separator } from "../ui/separator";
-import { WpPost } from "@/types";
 // import { getWpMoreReads } from "@/app/api/posts";
 import { getTranslations } from "next-intl/server";
-import { getHomeTopReadsPosts, getWpMoreReads } from "@/api-services/posts";
+import { getHomeTopReadsPosts } from "@/api-services/posts";
 import SectionTitle from "../font/section-title";
-import Heading3 from "../font/h3";
 import Heading4 from "../font/h4";
 
 type AsidePost = {

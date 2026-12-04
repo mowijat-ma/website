@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/apiclient"
-import { Post, WpCategory } from "@/types"
+import { WpCategory } from "@/types"
 
 export const getWpCategories = async (): Promise<WpCategory[]> => {
   try {

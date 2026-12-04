@@ -32,6 +32,7 @@ export default async function NewsSection() {
                             <div className="hidden sm:flex w-full shrink-0 bg-muted h-full rounded-lg overflow-hidden border-mesure col-spa">
                                 <img
                                     src={post.image || "https://ui.shadcn.com/placeholder.svg"}
+                                    alt={post.title}
                                     className=" object-cover h-full border border-slate-100 group-hover:scale-105  transition-transform duration-200 aspect-video"
                                 />
                             </div>

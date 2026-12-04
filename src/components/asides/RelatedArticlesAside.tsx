@@ -1,7 +1,4 @@
 import Link from "next/link"
-import { AspectRatio } from "../ui/aspect-ratio";
-import { Separator } from "../ui/separator";
-import { WpPost } from "@/types";
 // import { getWpMoreReads } from "@/app/api/posts";
 import { getTranslations } from "next-intl/server";
 import { getWpMoreReads } from "@/api-services/posts";

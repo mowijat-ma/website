@@ -1,7 +1,4 @@
-const BASE_URL = "https://slategrey-wolverine-872895.hostingersite.com/wp-json/wp/v2";
-// const BASE_URL = "https://public-api.wordpress.com/wp/v2/sites/mowijat.wordpress.com";
-const BASE_URL2 = "https://www.hespress.com/wp-json/wp/v2";
-const BASE_URL3 = "https://cine-philia.com/wp-json/wp/v2";
+const BASE_URL = "https://cine-philia.com/wp-json/wp/v2";
 interface ApiResponse<T = unknown> {
   res: Promise<T>
   url: string
@@ -12,7 +9,7 @@ export async function apiClient<T = unknown>(
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
   try {
-    const url = `${BASE_URL3}/${endpoint}`
+    const url = `${BASE_URL}/${endpoint}`
     const response = await fetch(url, {
       ...options,
       headers: {

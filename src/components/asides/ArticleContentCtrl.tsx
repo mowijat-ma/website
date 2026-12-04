@@ -30,7 +30,6 @@ export default function ArticleContentCtrl({ article }: { article: SavedArticle 
     };
 
     const OnShareClick = async () => {
-        console.log('Share button clicked', article?.title);
 
         // 1. Build basic layout for text sharing
         const shareData: ShareData = {
@@ -52,7 +51,6 @@ export default function ArticleContentCtrl({ article }: { article: SavedArticle 
 
             // Check if both the browser AND the user's OS support sharing this type of file
             await navigator.share(dataWithFiles);
-            console.log('Article shared successfully with image');
             return; // Exit function successfully
             // if (navigator.canShare && navigator.canShare(dataWithFiles) || true) {
             // }
@@ -65,7 +63,6 @@ export default function ArticleContentCtrl({ article }: { article: SavedArticle 
         if (navigator.share) {
             try {
                 await navigator.share(shareData);
-                console.log('Article shared successfully (Text only)');
             } catch (error: unknown) {
                 if (error instanceof Error && error.name !== 'AbortError') {
                     console.error('Error sharing article text:', error);
@@ -95,7 +92,6 @@ export default function ArticleContentCtrl({ article }: { article: SavedArticle 
             setIsSaved(false);
         } else {
             updatedPosts = [...savedPosts, article];
-            console.log("Saving article:", updatedPosts);
             setIsSaved(true);
         }
 

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { NextIntlClientProvider, useLocale } from "next-intl";
 import { DirectionProvider } from "@/components/ui/direction";
 import { amiri, ibmArabic, lora } from "./fonts";
-import LanguageSwitcher from "@/components/ux/i18n-switcher";
-import Link from "next/link";
 
 
 

@@ -1,38 +1,12 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Menu, Search } from "lucide-react";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger
-} from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger
-} from "@/components/ui/sheet";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState } from "react";
 
 
 
-import { Separator } from "@/components/ui/separator";
 import { usePathname } from "next/navigation";
 import { SearchInput } from "@/components/ux/search-input";
 import { Route } from "next";

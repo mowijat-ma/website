@@ -5,7 +5,6 @@ import { AspectRatio } from "../ui/aspect-ratio";
 import { cn } from "@/lib/utils";
 import { IoLocationOutline } from "react-icons/io5";
 import { FiCalendar } from "react-icons/fi";
-import { useTranslations } from "next-intl";
 import { CalendarEventProps } from "@/types";
 
 export default function CarouselCalendar({
@@ -18,7 +17,6 @@ export default function CarouselCalendar({
     const [isVisible, setIsVisible] = useState(false); // حالة الرؤية
 
     const sectionRef = useRef<HTMLDivElement>(null);
-    const t = useTranslations('sections.calendar')
 
     // مراقب الظهور (Intersection Observer)
     useEffect(() => {
@@ -30,12 +28,13 @@ export default function CarouselCalendar({
             { threshold: 0.3 }
         );
 
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
+        const section = sectionRef.current;
+        if (section) {
+            observer.observe(section);
         }
 
         return () => {
-            if (sectionRef.current) observer.unobserve(sectionRef.current);
+            if (section) observer.unobserve(section);
         };
     }, []);
 

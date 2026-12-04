@@ -1,10 +1,9 @@
-import { getFirstWpPost, getHomeTopTrendingPosts } from "@/api-services/posts";
-import { Post, WpPost } from "@/types";
+import { getHomeTopTrendingPosts } from "@/api-services/posts";
+import { Post } from "@/types";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { AspectRatio } from "../ui/aspect-ratio";
-import PostDescription, { Description } from "../font/description";
-import PostTitle from "../font/title";
+import { Description } from "../font/description";
 import SectionTitle from "../font/section-title";
 import Heading3 from "../font/h3";
 import Heading4 from "../font/h4";

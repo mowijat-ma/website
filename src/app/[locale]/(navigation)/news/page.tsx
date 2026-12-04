@@ -10,20 +10,8 @@ import Heading2 from "@/components/font/h2";
 import Heading4 from "@/components/font/h4";
 import { Description } from "@/components/font/description";
 import Heading3 from "@/components/font/h3";
-import CalendarAside from "@/components/asides/CalendarAside";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import BreadcrumbGenerator from "@/components/ux/breadcrumb-generator";
 import './style.css'
-import { getHomeEvents } from "@/api-services/events";
-type Props = { params: Promise<{ slug: string }> };
-
-type NewsEvent = {
-    image?: string;
-    title?: string;
-    location?: string;
-    description?: string;
-    restDays?: number;
-};
 
 
 // export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -40,9 +28,8 @@ type NewsEvent = {
 // }
 export default async function NewsPage() {
 
-    const [t, ui, tNavigation, data] = await Promise.all([
+    const [t, tNavigation, data] = await Promise.all([
         getTranslations("pages.news"),
-        getTranslations("ui"),
         getTranslations("navigation.links"),
         getNewsPagePosts(),
         // getHomeEvents()

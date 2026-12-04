@@ -1,6 +1,3 @@
-import { apiClient } from '@/lib/apiclient';
-import { getSearchResultsContents } from '@/services/post.services';
-import { Post } from '@/types';
 import { NextResponse } from 'next/server';
 
 type Props = {

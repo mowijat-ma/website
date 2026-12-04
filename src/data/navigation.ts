@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl"
 
 export const NAVIGATION_LINKS  = [
     {
@@ -130,61 +129,3 @@ export const FOOTER_LINKS = [
 
   ]
 
-const menu = [
-    {
-      title: "home",
-      href: "/"
-    },
-    {
-      title: "news",
-      href: "/news"
-    },
-    {
-      title: "cinema_morrocan",
-      href: "/cinema/morrocan"
-    },
-    {
-      title: "cinema_arabe",
-      href: "/cinema/arabe"
-    },
-    {
-      title: "cinema_world",
-      href: "/cinema/world"
-    },
-    {
-      title: "events",
-      href: "/events",
-    },
-    {
-      title: "interviews",
-      href: "/interviews",
-
-    },
-    {
-      title: "critic",
-      href: "/critic"
-    },
-    {
-      title: "calendar",
-      href: "/calendar"
-    },
-    {
-      title: "other",
-      // href: "/others"
-      items: [
-        {
-          title: "theater",
-          href: "/theater"
-        },
-        {
-          title: "paint",
-          href: "/paint"
-        },
-        {
-          title: "music",
-          href: "/music"
-        },
-      ]
-    },
-
-  ]

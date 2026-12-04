@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { updateSession } from './lib/supabase/proxy';
@@ -11,16 +11,16 @@ const intlMiddleware = createMiddleware({
 });
 
 export default async function proxy(request: NextRequest) {
-  const sessionResponse = await updateSession(request);
+  // const sessionResponse = await updateSession(request);
 
-  if (sessionResponse.status >= 300) {
-    return sessionResponse;
-  }
+  // if (sessionResponse.status >= 300) {
+  //   return sessionResponse;
+  // }
 
   const response = intlMiddleware(request);
-  sessionResponse.cookies
-    .getAll()
-    .forEach((cookie) => response.cookies.set(cookie));
+  // sessionResponse.cookies
+  //   .getAll()
+  //   .forEach((cookie) => response.cookies.set(cookie));
   return response;
 }
 

@@ -17,7 +17,6 @@ export default async function HomeCinemaWorldSection() {
     getCinemaWorldWpPostsHome()
   ])
 
-  const posts = data || [];
   return (
     <div className="mx-auto sm:py-10- py-8-" dir="rtl">
       <section aria-labelledby="blog-section-heading">
@@ -32,7 +31,6 @@ export default async function HomeCinemaWorldSection() {
         <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-8 items-stretch">
           {data.map((post: WpPost, i: number) => {
             const isMain = i === 0;
-            const isWide = i === 1;
 
             return (
               <div
@@ -40,7 +38,6 @@ export default async function HomeCinemaWorldSection() {
                 className={cn(
                   "flex flex-col group h-full", // أضفنا h-full هنا لضمان تمدد العنصر
                   isMain && "md:col-span-2 md:row-span-2",
-                  // isWide && "md:col-span-2 md:row-span-1"
                 )}
               >
                 <Link 
